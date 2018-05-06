@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -10,6 +11,7 @@ namespace WebMagicInventorySystem.Models
         public int StoreID { get; set; }
         public int ProductID { get; set; }
 
+        [Display(Name = "Stock Level")]
         public int StockLevel { get; set; }
 
         public Product Product { get; set; }
