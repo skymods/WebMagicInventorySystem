@@ -163,12 +163,12 @@ namespace WebMagicInventorySystem.Models
                     StockLevel = 5
                 },
                 new StoreInventory {
-                    StoreID = Stores.Single(s => s.Name == "North Melbourne").StoreID,
+                    StoreID = Stores.Single(s => s.Name == "East Melbourne").StoreID,
                     ProductID = Products.Single(p => p.Name == "Hat").ProductID,
                     StockLevel = 5
                 },
                 new StoreInventory {
-                    StoreID = Stores.Single(s => s.Name == "North Melbourne").StoreID,
+                    StoreID = Stores.Single(s => s.Name == "South Melbourne").StoreID,
                     ProductID = Products.Single(p => p.Name == "Svengali Deck").ProductID,
                     StockLevel = 5
                 }

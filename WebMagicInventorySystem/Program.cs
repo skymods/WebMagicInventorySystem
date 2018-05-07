@@ -25,6 +25,7 @@ namespace WebMagicInventorySystem
                 {
                     var context = services.GetRequiredService<ApplicationDbContext>();
                     DbInitializer.Initialize(context);
+                    SeedData.Initialize(services).Wait();
                 }
                 catch (Exception ex)
                 {
