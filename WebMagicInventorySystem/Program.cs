@@ -6,7 +6,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
+using WebMagicInventorySystem.Data;
+using WebMagicInventorySystem.Models;
 
 namespace WebMagicInventorySystem
 {
@@ -14,6 +17,22 @@ namespace WebMagicInventorySystem
     {
         public static void Main(string[] args)
         {
+            var host = BuildWebHost(args);
+            using (var scope = host.Services.CreateScope())
+            {
+                var services = scope.ServiceProvider;
+                try
+                {
+                    var context = services.GetRequiredService<ApplicationDbContext>();
+                    DbInitializer.Initialize(context);
+                }
+                catch (Exception ex)
+                {
+                    services.GetRequiredService<ILogger<Program>>().
+                    LogError(ex, "An error occurred while seeding the database.");
+                    throw;
+                }
+            }
             BuildWebHost(args).Run();
         }
 

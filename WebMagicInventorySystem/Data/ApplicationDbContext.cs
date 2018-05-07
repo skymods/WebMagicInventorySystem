@@ -15,12 +15,27 @@ namespace WebMagicInventorySystem.Data
         {
         }
 
+        public DbSet<OwnerInventory> OwnerInventories { get; set; }
+        public DbSet<Product> Products { get; set; }
+        public DbSet<StockRequest> StockRequests { get; set; }
+        public DbSet<Store> Stores { get; set; }
+        public DbSet<StoreInventory> StoreInventories { get; set; }
+
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
             // Customize the ASP.NET Identity model and override the defaults if needed.
             // For example, you can rename the ASP.NET Identity table names and more.
             // Add your customizations after calling base.OnModelCreating(builder);
+
+            builder.Entity<OwnerInventory>().ToTable("OwnerInventory");
+            builder.Entity<Product>().ToTable("Product");
+            builder.Entity<StockRequest>().ToTable("StockRequest");
+            builder.Entity<Store>().ToTable("Store");
+
+            
+            builder.Entity<StoreInventory>().ToTable("StoreInventory")
+                .HasKey(s => new { s.ProductID, s.StoreID });
         }
     }
 }
