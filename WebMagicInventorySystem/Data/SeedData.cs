@@ -229,7 +229,11 @@ namespace WebMagicInventorySystem.Data
             var userManager = serviceProvider.GetService<UserManager<ApplicationUser>>();
 
             await EnsureUserHasRole(userManager, "owner@example.com", Constants.OwnerRole);
-            await EnsureUserHasRole(userManager, "franchise@example.com", Constants.FranchiseHolderRole);
+            await EnsureUserHasRole(userManager, "franchise.cbd@example.com", Constants.FranchiseHolderRole, Constants.MelbourneCBD);
+            await EnsureUserHasRole(userManager, "franchise.north@example.com", Constants.FranchiseHolderRole, Constants.NorthMelbourne);
+            await EnsureUserHasRole(userManager, "franchise.east@example.com", Constants.FranchiseHolderRole, Constants.EastMelbourne);
+            await EnsureUserHasRole(userManager, "franchise.south@example.com", Constants.FranchiseHolderRole, Constants.SouthMelbourne);
+            await EnsureUserHasRole(userManager, "franchise.west@example.com", Constants.FranchiseHolderRole, Constants.WestMelbourne);
             await EnsureUserHasRole(userManager, "customer@example.com", Constants.CustomerRole);
         }
 
@@ -238,6 +242,16 @@ namespace WebMagicInventorySystem.Data
             var user = await userManager.FindByNameAsync(userName);
             if(user != null && !await userManager.IsInRoleAsync(user, role))
             {
+                await userManager.AddToRoleAsync(user, role);
+            }
+        }
+
+        private static async Task EnsureUserHasRole(UserManager<ApplicationUser> userManager, string userName, string role, int storeId)
+        {
+            var user = await userManager.FindByNameAsync(userName);
+            if (user != null && !await userManager.IsInRoleAsync(user, role))
+            {
+                user.StoreID = storeId;
                 await userManager.AddToRoleAsync(user, role);
             }
         }

@@ -161,6 +161,8 @@ namespace WebMagicInventorySystem.Migrations
 
                     b.Property<string>("SecurityStamp");
 
+                    b.Property<int?>("StoreID");
+
                     b.Property<bool>("TwoFactorEnabled");
 
                     b.Property<string>("UserName")
@@ -175,6 +177,8 @@ namespace WebMagicInventorySystem.Migrations
                         .IsUnique()
                         .HasName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("StoreID");
 
                     b.ToTable("AspNetUsers");
                 });
@@ -296,6 +300,13 @@ namespace WebMagicInventorySystem.Migrations
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("WebMagicInventorySystem.Models.ApplicationUser", b =>
+                {
+                    b.HasOne("WebMagicInventorySystem.Models.Store", "Store")
+                        .WithMany()
+                        .HasForeignKey("StoreID");
                 });
 
             modelBuilder.Entity("WebMagicInventorySystem.Models.OwnerInventory", b =>
