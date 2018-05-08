@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using WebMagicInventorySystem.Data;
+using WebMagicInventorySystem.Models;
 
-namespace WebMagicInventorySystem.Models
+namespace WebMagicInventorySystem.Data
 {
     public class DbInitializer
     {
@@ -12,7 +12,7 @@ namespace WebMagicInventorySystem.Models
         {
             //context.Database.EnsureCreated();
 
-            // Look for any students.
+            // Look for any products.
             if (context.Products.Any())
             {
                 return;   // DB has been seeded
