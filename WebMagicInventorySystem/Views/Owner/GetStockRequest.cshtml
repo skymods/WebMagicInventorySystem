@@ -1,0 +1,69 @@
+﻿@model IEnumerable<WebMagicInventorySystem.Models.StockRequest>
+
+@{
+    ViewData["Title"] = "Stock Request";
+}
+
+<h2>Stock Request</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.StockRequestID)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Store.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Product.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Quantity)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Product.OwnerInventory.StockLevel)
+            </th>
+            <th>
+                <p>Stock Availability</p>
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.StockRequestID)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Store.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Product.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Quantity)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Product.OwnerInventory.StockLevel)
+                </td>
+                @{
+                    if (item.Quantity > item.Product.OwnerInventory.StockLevel)
+                    {
+                        <td>False</td>
+                        <td>Not Available</td>
+                    }
+                    else
+                    {
+                        <td>True</td>
+                        <td>
+                            <a asp-action="Process" asp-route-id="@item.StockRequestID">Process</a>
+                        </td>
+                    }
+                }
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,50 @@
+﻿@model WebMagicInventorySystem.Models.StockRequest
+
+@{
+    ViewData["Title"] = "Process";
+}
+
+<h2>Process</h2>
+
+<div>
+    <h4>StockRequest</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.StockRequestID)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.StockRequestID)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Store.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Store.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Product.Name)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Product.Name)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Quantity)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Quantity)
+        </dd>
+        <dt>
+            @Html.DisplayNameFor(model => model.Product.OwnerInventory.StockLevel)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Product.OwnerInventory.StockLevel)
+        </dd>
+    </dl>
+
+    <form asp-action="Process">
+        <input type="hidden" asp-for="StockRequestID" />
+        <input type="submit" value="Process" class="btn btn-default" /> |
+        <a asp-action="Index">Back to List</a>
+    </form>
+</div>
