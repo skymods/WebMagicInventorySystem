@@ -5,20 +5,11 @@
     <UserSecretsId>aspnet-WebMagicInventorySystem-51EC3C52-800F-4D39-9016-5DBDF5C70272</UserSecretsId>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Compile Remove="Data\Migrations\20180505162348_update_OwnerInventory1.cs" />
-    <Compile Remove="Data\Migrations\20180505162348_update_OwnerInventory1.Designer.cs" />
-    <Compile Remove="Data\Migrations\20180505163517_update_OwnerInventory1.cs" />
-    <Compile Remove="Data\Migrations\20180505163517_update_OwnerInventory1.Designer.cs" />
-    <Compile Remove="Data\Migrations\20180505164451_update_OwnerInventory1.cs" />
-    <Compile Remove="Data\Migrations\20180505164451_update_OwnerInventory1.Designer.cs" />
-  </ItemGroup>
-
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.AspNetCore.All" Version="2.0.6" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.0.2" PrivateAssets="All" />
-    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.0.3" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.AspNetCore.All" Version="2.0.8" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="2.0.3" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="2.0.4" PrivateAssets="All" />
   </ItemGroup>
 
   <ItemGroup>

@@ -8,17 +8,17 @@ using Microsoft.EntityFrameworkCore.Storage.Internal;
 using System;
 using WebMagicInventorySystem.Data;
 
-namespace WebMagicInventorySystem.Data.Migrations
+namespace WebMagicInventorySystem.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20180505172410_update_OwnerInventory2")]
-    partial class update_OwnerInventory2
+    [Migration("20180508092101_InitialMigrations")]
+    partial class InitialMigrations
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "2.0.2-rtm-10011")
+                .HasAnnotation("ProductVersion", "2.0.3-rtm-10026")
                 .HasAnnotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn);
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -199,6 +199,8 @@ namespace WebMagicInventorySystem.Data.Migrations
                     b.Property<string>("Name")
                         .HasMaxLength(25);
 
+                    b.Property<double>("Price");
+
                     b.HasKey("ProductID");
 
                     b.ToTable("Product");
@@ -239,15 +241,15 @@ namespace WebMagicInventorySystem.Data.Migrations
 
             modelBuilder.Entity("WebMagicInventorySystem.Models.StoreInventory", b =>
                 {
-                    b.Property<int>("ProductID");
-
                     b.Property<int>("StoreID");
+
+                    b.Property<int>("ProductID");
 
                     b.Property<int>("StockLevel");
 
-                    b.HasKey("ProductID", "StoreID");
+                    b.HasKey("StoreID", "ProductID");
 
-                    b.HasIndex("StoreID");
+                    b.HasIndex("ProductID");
 
                     b.ToTable("StoreInventory");
                 });

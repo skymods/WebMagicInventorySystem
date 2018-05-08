@@ -3,9 +3,9 @@ using Microsoft.EntityFrameworkCore.Migrations;
 using System;
 using System.Collections.Generic;
 
-namespace WebMagicInventorySystem.Data.Migrations
+namespace WebMagicInventorySystem.Migrations
 {
-    public partial class update_OwnerInventory1 : Migration
+    public partial class InitialMigrations : Migration
     {
         protected override void Up(MigrationBuilder migrationBuilder)
         {
@@ -54,7 +54,8 @@ namespace WebMagicInventorySystem.Data.Migrations
                 {
                     ProductID = table.Column<int>(nullable: false)
                         .Annotation("SqlServer:ValueGenerationStrategy", SqlServerValueGenerationStrategy.IdentityColumn),
-                    Name = table.Column<string>(maxLength: 25, nullable: true)
+                    Name = table.Column<string>(maxLength: 25, nullable: true),
+                    Price = table.Column<double>(nullable: false)
                 },
                 constraints: table =>
                 {
@@ -229,13 +230,13 @@ namespace WebMagicInventorySystem.Data.Migrations
                 name: "StoreInventory",
                 columns: table => new
                 {
-                    ProductID = table.Column<int>(nullable: false),
                     StoreID = table.Column<int>(nullable: false),
+                    ProductID = table.Column<int>(nullable: false),
                     StockLevel = table.Column<int>(nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_StoreInventory", x => new { x.ProductID, x.StoreID });
+                    table.PrimaryKey("PK_StoreInventory", x => new { x.StoreID, x.ProductID });
                     table.ForeignKey(
                         name: "FK_StoreInventory_Product_ProductID",
                         column: x => x.ProductID,
@@ -300,9 +301,9 @@ namespace WebMagicInventorySystem.Data.Migrations
                 column: "StoreID");
 
             migrationBuilder.CreateIndex(
-                name: "IX_StoreInventory_StoreID",
+                name: "IX_StoreInventory_ProductID",
                 table: "StoreInventory",
-                column: "StoreID");
+                column: "ProductID");
         }
 
         protected override void Down(MigrationBuilder migrationBuilder)

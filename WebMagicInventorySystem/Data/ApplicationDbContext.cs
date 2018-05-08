@@ -35,7 +35,7 @@ namespace WebMagicInventorySystem.Data
 
             
             builder.Entity<StoreInventory>().ToTable("StoreInventory")
-                .HasKey(s => new { s.ProductID, s.StoreID });
+                .HasKey(x => new { x.StoreID, x.ProductID });
         }
     }
 }
