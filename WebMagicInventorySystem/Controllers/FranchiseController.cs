@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
@@ -10,157 +12,82 @@ using WebMagicInventorySystem.Models;
 
 namespace WebMagicInventorySystem.Controllers
 {
+    [Authorize(Roles = Constants.FranchiseHolderRole)]
     public class FranchiseController : Controller
     {
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationDbContext _context;
-
-        public FranchiseController(ApplicationDbContext context)
+        
+        public FranchiseController(UserManager<ApplicationUser> userManager, ApplicationDbContext context)
         {
+            _userManager = userManager;
             _context = context;
         }
-
-        // GET: Franchise
+        
         public async Task<IActionResult> Index()
         {
-            var applicationDbContext = _context.StoreInventories.Include(s => s.Product).Include(s => s.Store);
-            return View(await applicationDbContext.ToListAsync());
-        }
+            var user = await _userManager.GetUserAsync(User);
 
-        // GET: Franchise/Details/5
-        public async Task<IActionResult> Details(int? id)
+            var query = _context.StoreInventories
+                .Include(s => s.Product)
+                .Include(s => s.Store)
+                .Where(s => s.StoreID == user.StoreID)
+                .AsNoTracking();
+
+            return View(await query.ToListAsync());
+        }
+        
+        public async Task<IActionResult> CreateStockRequest(int? id)
         {
             if (id == null)
             {
                 return NotFound();
             }
 
+            var user = await _userManager.GetUserAsync(User);
+
             var storeInventory = await _context.StoreInventories
                 .Include(s => s.Product)
                 .Include(s => s.Store)
-                .SingleOrDefaultAsync(m => m.StoreID == id);
+                .Where(s => s.StoreID == user.StoreID)
+                .AsNoTracking()
+                .SingleOrDefaultAsync(s => s.ProductID == id);
+
             if (storeInventory == null)
             {
                 return NotFound();
             }
 
+            ViewData["ProductID"] = new SelectList(_context.Products, "ProductID", "ProductID", storeInventory.ProductID);
+            ViewData["StoreID"] = new SelectList(_context.Stores, "StoreID", "StoreID", storeInventory.StoreID);
             return View(storeInventory);
         }
-
-        // GET: Franchise/Create
-        public IActionResult Create()
-        {
-            ViewData["ProductID"] = new SelectList(_context.Products, "ProductID", "ProductID");
-            ViewData["StoreID"] = new SelectList(_context.Stores, "StoreID", "StoreID");
-            return View();
-        }
-
-        // POST: Franchise/Create
-        // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
-        // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
+        
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Create([Bind("StoreID,ProductID,StockLevel")] StoreInventory storeInventory)
+        public async Task<IActionResult> CreateStockRequest(int id, int quantity)
         {
-            if (ModelState.IsValid)
+            var user = await _userManager.GetUserAsync(User);
+            var item = await _context.StoreInventories.SingleOrDefaultAsync(s => s.ProductID == id);
+
+            try
             {
-                _context.Add(storeInventory);
+                var stockRequest = new StockRequest
+                {
+                    StoreID = (int)user.StoreID,
+                    ProductID = item.ProductID,
+                    Quantity = quantity
+                };
+
+                _context.Add(stockRequest);
                 await _context.SaveChangesAsync();
-                return RedirectToAction(nameof(Index));
             }
-            ViewData["ProductID"] = new SelectList(_context.Products, "ProductID", "ProductID", storeInventory.ProductID);
-            ViewData["StoreID"] = new SelectList(_context.Stores, "StoreID", "StoreID", storeInventory.StoreID);
-            return View(storeInventory);
-        }
-
-        // GET: Franchise/Edit/5
-        public async Task<IActionResult> Edit(int? id)
-        {
-            if (id == null)
+            catch (DbUpdateConcurrencyException)
             {
-                return NotFound();
+                throw;
             }
 
-            var storeInventory = await _context.StoreInventories.SingleOrDefaultAsync(m => m.StoreID == id);
-            if (storeInventory == null)
-            {
-                return NotFound();
-            }
-            ViewData["ProductID"] = new SelectList(_context.Products, "ProductID", "ProductID", storeInventory.ProductID);
-            ViewData["StoreID"] = new SelectList(_context.Stores, "StoreID", "StoreID", storeInventory.StoreID);
-            return View(storeInventory);
-        }
-
-        // POST: Franchise/Edit/5
-        // To protect from overposting attacks, please enable the specific properties you want to bind to, for 
-        // more details see http://go.microsoft.com/fwlink/?LinkId=317598.
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("StoreID,ProductID,StockLevel")] StoreInventory storeInventory)
-        {
-            if (id != storeInventory.StoreID)
-            {
-                return NotFound();
-            }
-
-            if (ModelState.IsValid)
-            {
-                try
-                {
-                    _context.Update(storeInventory);
-                    await _context.SaveChangesAsync();
-                }
-                catch (DbUpdateConcurrencyException)
-                {
-                    if (!StoreInventoryExists(storeInventory.StoreID))
-                    {
-                        return NotFound();
-                    }
-                    else
-                    {
-                        throw;
-                    }
-                }
-                return RedirectToAction(nameof(Index));
-            }
-            ViewData["ProductID"] = new SelectList(_context.Products, "ProductID", "ProductID", storeInventory.ProductID);
-            ViewData["StoreID"] = new SelectList(_context.Stores, "StoreID", "StoreID", storeInventory.StoreID);
-            return View(storeInventory);
-        }
-
-        // GET: Franchise/Delete/5
-        public async Task<IActionResult> Delete(int? id)
-        {
-            if (id == null)
-            {
-                return NotFound();
-            }
-
-            var storeInventory = await _context.StoreInventories
-                .Include(s => s.Product)
-                .Include(s => s.Store)
-                .SingleOrDefaultAsync(m => m.StoreID == id);
-            if (storeInventory == null)
-            {
-                return NotFound();
-            }
-
-            return View(storeInventory);
-        }
-
-        // POST: Franchise/Delete/5
-        [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> DeleteConfirmed(int id)
-        {
-            var storeInventory = await _context.StoreInventories.SingleOrDefaultAsync(m => m.StoreID == id);
-            _context.StoreInventories.Remove(storeInventory);
-            await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
-        }
-
-        private bool StoreInventoryExists(int id)
-        {
-            return _context.StoreInventories.Any(e => e.StoreID == id);
         }
     }
 }
