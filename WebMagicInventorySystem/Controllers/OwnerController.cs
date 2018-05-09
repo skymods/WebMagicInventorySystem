@@ -162,7 +162,14 @@ namespace WebMagicInventorySystem.Controllers
                     throw;
                 }
             }
-            return RedirectToAction(nameof(GetStockRequest));
+            return RedirectToAction(nameof(ProcessCompleted));
+        }
+
+        public IActionResult ProcessCompleted()
+        {
+            ViewData["Message"] = "Stock Request Completed.";
+
+            return View();
         }
 
         public async Task<IActionResult> Delete(int? id)
