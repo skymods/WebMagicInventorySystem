@@ -1,45 +1,46 @@
 ﻿@model IEnumerable<WebMagicInventorySystem.Models.StoreInventory>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "Store Inventory";
 }
 
-<h2>Index</h2>
+<h2>Store Inventory - @ViewData["StoreName"]</h2>
 
-<p>
-    <a asp-action="Create">Create New</a>
-</p>
 <table class="table">
     <thead>
         <tr>
-                <th>
-                    @Html.DisplayNameFor(model => model.StockLevel)
-                </th>
             <th>
-                @Html.DisplayNameFor(model => model.Product)
+                @Html.DisplayNameFor(model => model.ProductID)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.Store)
+                @Html.DisplayNameFor(model => model.Product.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Product.Price)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.StockLevel)
             </th>
             <th></th>
         </tr>
     </thead>
     <tbody>
-@foreach (var item in Model) {
+        @foreach (var item in Model) {
         <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProductID)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Product.Price)
+            </td>
             <td>
                 @Html.DisplayFor(modelItem => item.StockLevel)
             </td>
             <td>
-                @Html.DisplayFor(modelItem => item.Product.ProductID)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.Store.StoreID)
-            </td>
-            <td>
-                @Html.ActionLink("Edit", "Edit", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Details", "Details", new { /* id=item.PrimaryKey */ }) |
-                @Html.ActionLink("Delete", "Delete", new { /* id=item.PrimaryKey */ })
+                <a asp-action="CreateStockRequest" asp-route-id="@item.ProductID">Request Stock</a>
             </td>
         </tr>
 }

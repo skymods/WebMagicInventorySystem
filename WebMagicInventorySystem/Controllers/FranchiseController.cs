@@ -28,12 +28,15 @@ namespace WebMagicInventorySystem.Controllers
         {
             var user = await _userManager.GetUserAsync(User);
 
+            var store = await _context.Stores.SingleOrDefaultAsync(s => s.StoreID == user.StoreID);
+
             var query = _context.StoreInventories
                 .Include(s => s.Product)
                 .Include(s => s.Store)
                 .Where(s => s.StoreID == user.StoreID)
                 .AsNoTracking();
 
+            ViewData["StoreName"] = store.Name;
             return View(await query.ToListAsync());
         }
         
@@ -45,6 +48,8 @@ namespace WebMagicInventorySystem.Controllers
             }
 
             var user = await _userManager.GetUserAsync(User);
+
+            var store = await _context.Stores.SingleOrDefaultAsync(s => s.StoreID == user.StoreID);
 
             var storeInventory = await _context.StoreInventories
                 .Include(s => s.Product)
@@ -58,8 +63,7 @@ namespace WebMagicInventorySystem.Controllers
                 return NotFound();
             }
 
-            ViewData["ProductID"] = new SelectList(_context.Products, "ProductID", "ProductID", storeInventory.ProductID);
-            ViewData["StoreID"] = new SelectList(_context.Stores, "StoreID", "StoreID", storeInventory.StoreID);
+            ViewData["StoreName"] = store.Name;
             return View(storeInventory);
         }
         
@@ -68,7 +72,13 @@ namespace WebMagicInventorySystem.Controllers
         public async Task<IActionResult> CreateStockRequest(int id, int quantity)
         {
             var user = await _userManager.GetUserAsync(User);
-            var item = await _context.StoreInventories.SingleOrDefaultAsync(s => s.ProductID == id);
+
+            var item = await _context.StoreInventories
+                .Include(s => s.Product)
+                .Include(s => s.Store)
+                .Where(s => s.StoreID == user.StoreID)
+                .AsNoTracking()
+                .SingleOrDefaultAsync(s => s.ProductID == id);
 
             try
             {
@@ -87,7 +97,14 @@ namespace WebMagicInventorySystem.Controllers
                 throw;
             }
 
-            return RedirectToAction(nameof(Index));
+            return RedirectToAction(nameof(Created));
+        }
+
+        public IActionResult Created()
+        {
+            ViewData["Message"] = "Stock Request Created.";
+
+            return View();
         }
     }
 }

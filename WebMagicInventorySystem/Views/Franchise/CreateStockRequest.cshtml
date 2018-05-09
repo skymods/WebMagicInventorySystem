@@ -1,0 +1,49 @@
+﻿@model WebMagicInventorySystem.Models.StoreInventory
+
+@{
+    ViewData["Title"] = "Create Stock Request";
+}
+
+<h2>Create Stock Request</h2>
+
+<h4>Store Inventory - @ViewData["StoreName"]</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="CreateStockRequest">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ProductID" />
+            <div class="form-group">
+                <label for="ProductID" class="control-label">@Html.DisplayNameFor(model => model.ProductID)</label>
+                <p>@Html.DisplayFor(model => model.ProductID)</p>
+            </div>
+            <div class="form-group">
+                <label for="ProductName" class="control-label">@Html.DisplayNameFor(model => model.Product.Name)</label>
+                <p>@Html.DisplayFor(model => model.Product.Name)</p>
+            </div>
+            <div class="form-group">
+                <label for="ProductPrice" class="control-label">@Html.DisplayNameFor(model => model.Product.Price)</label>
+                <p>@Html.DisplayFor(model => model.Product.Price)</p>
+            </div>
+            <div class="form-group">
+                <label for="ProductStockLevel" class="control-label">@Html.DisplayNameFor(model => model.StockLevel)</label>
+                <p>@Html.DisplayFor(model => model.StockLevel)</p>
+            </div>
+            <div class="form-group">
+                <label for="Quantity" class="control-label">Quantity to Request:</label>
+                <input type="number" min="1" max="50" name="quantity" id="Quantity" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Request" class="btn btn-default" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

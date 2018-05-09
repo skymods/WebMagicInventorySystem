@@ -44,7 +44,11 @@
 
     <form asp-action="Process">
         <input type="hidden" asp-for="StockRequestID" />
-        <input type="submit" value="Process" class="btn btn-default" /> |
-        <a asp-action="Index">Back to List</a>
+        <input type="submit" value="Process" class="btn btn-default" />
     </form>
+</div>
+
+<br>
+<div>
+    <a asp-action="GetStockRequest">Back to List</a>
 </div>

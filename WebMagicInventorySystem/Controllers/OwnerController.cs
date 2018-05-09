@@ -165,6 +165,38 @@ namespace WebMagicInventorySystem.Controllers
             return RedirectToAction(nameof(GetStockRequest));
         }
 
+        public async Task<IActionResult> Delete(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var stockRequest = await _context.StockRequests
+                .Include(s => s.Product)
+                    .ThenInclude(p => p.OwnerInventory)
+                .Include(s => s.Store)
+                .AsNoTracking()
+                .SingleOrDefaultAsync(m => m.StockRequestID == id);
+
+            if (stockRequest == null)
+            {
+                return NotFound();
+            }
+
+            return View(stockRequest);
+        }
+
+        [HttpPost, ActionName("Delete")]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteConfirmed(int id)
+        {
+            var stockRequest = await _context.StockRequests.SingleOrDefaultAsync(m => m.StockRequestID == id);
+            _context.StockRequests.Remove(stockRequest);
+            await _context.SaveChangesAsync();
+            return RedirectToAction(nameof(GetStockRequest));
+        }
+
         private bool StoreInventoryExists(int pid, int sid)
         {
             return _context.StoreInventories.Any(s => s.ProductID == pid && s.StoreID == sid);

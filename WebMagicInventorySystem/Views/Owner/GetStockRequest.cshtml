@@ -27,7 +27,9 @@
             <th>
                 Stock Availability
             </th>
-            <th></th>
+            <th>
+                Operation
+            </th>
         </tr>
     </thead>
     <tbody>
@@ -53,13 +55,16 @@
                     if (item.Quantity > item.Product.OwnerInventory.StockLevel)
                     {
                         <td>False</td>
-                        <td>Not Available</td>
+                        <td>
+                            <a asp-action="Delete" asp-route-id="@item.StockRequestID">Delete</a>
+                        </td>
                     }
                     else
                     {
                         <td>True</td>
                         <td>
-                            <a asp-action="Process" asp-route-id="@item.StockRequestID">Process</a>
+                            <a asp-action="Process" asp-route-id="@item.StockRequestID">Process</a> |
+                            <a asp-action="Delete" asp-route-id="@item.StockRequestID">Delete</a>
                         </td>
                     }
                 }
@@ -67,3 +72,7 @@
         }
     </tbody>
 </table>
+
+<div>
+    <a asp-action="Index">Back to List</a>
+</div>
