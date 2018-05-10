@@ -48,9 +48,7 @@ namespace WebMagicInventorySystem.Controllers
             }
 
             var user = await _userManager.GetUserAsync(User);
-
-            var store = await _context.Stores.SingleOrDefaultAsync(s => s.StoreID == user.StoreID);
-
+            
             var storeInventory = await _context.StoreInventories
                 .Include(s => s.Product)
                 .Include(s => s.Store)
@@ -62,30 +60,49 @@ namespace WebMagicInventorySystem.Controllers
             {
                 return NotFound();
             }
-
-            ViewData["StoreName"] = store.Name;
+            
             return View(storeInventory);
         }
-        
+
+        public async Task<IActionResult> CreateStockRequestForNew(int? id)
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+            
+            var ownerInventory = await _context.OwnerInventories
+                .Include(o => o.Product)
+                .AsNoTracking()
+                .SingleOrDefaultAsync(o => o.ProductID == id);
+
+            if (ownerInventory == null)
+            {
+                return NotFound();
+            }
+            
+            return View(ownerInventory);
+        }
+
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> CreateStockRequest(int id, int quantity)
         {
             var user = await _userManager.GetUserAsync(User);
 
-            var item = await _context.StoreInventories
-                .Include(s => s.Product)
-                .Include(s => s.Store)
-                .Where(s => s.StoreID == user.StoreID)
-                .AsNoTracking()
-                .SingleOrDefaultAsync(s => s.ProductID == id);
+            //var item = await _context.StoreInventories
+            //    .Include(s => s.Product)
+            //    .Include(s => s.Store)
+            //    .Where(s => s.StoreID == user.StoreID)
+            //    .AsNoTracking()
+            //    .SingleOrDefaultAsync(s => s.ProductID == id);
 
             try
             {
                 var stockRequest = new StockRequest
                 {
                     StoreID = (int)user.StoreID,
-                    ProductID = item.ProductID,
+                    ProductID = id,
                     Quantity = quantity
                 };
 
@@ -100,11 +117,70 @@ namespace WebMagicInventorySystem.Controllers
             return RedirectToAction(nameof(Created));
         }
 
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> CreateStockRequestForNew(int id, int quantity)
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            //var item = await _context.StoreInventories
+            //    .Include(s => s.Product)
+            //    .Include(s => s.Store)
+            //    .Where(s => s.StoreID == user.StoreID)
+            //    .AsNoTracking()
+            //    .SingleOrDefaultAsync(s => s.ProductID == id);
+
+            try
+            {
+                var stockRequest = new StockRequest
+                {
+                    StoreID = (int)user.StoreID,
+                    ProductID = id,
+                    Quantity = quantity
+                };
+
+                _context.Add(stockRequest);
+                await _context.SaveChangesAsync();
+            }
+            catch (DbUpdateConcurrencyException)
+            {
+                throw;
+            }
+
+            return RedirectToAction(nameof(CreatedNew));
+        }
+
         public IActionResult Created()
         {
             ViewData["Message"] = "Stock Request Created.";
 
             return View();
+        }
+
+        public IActionResult CreatedNew()
+        {
+            ViewData["Message"] = "Stock Request Created.";
+
+            return View();
+        }
+
+        public async Task<IActionResult> RequestNew()
+        {
+            var user = await _userManager.GetUserAsync(User);
+
+            var ownerInventory = _context.OwnerInventories.Include(o => o.Product).AsNoTracking();
+
+            var storeInventory = _context.StoreInventories
+                .Include(s => s.Product)
+                .Where(s => s.StoreID == user.StoreID)
+                .AsNoTracking();
+            
+            var itemNotInStore = ownerInventory
+                .Include(o => o.Product)
+                .Where(o => !storeInventory.Any(s => s.ProductID == o.ProductID))
+                .AsNoTracking();
+
+            return View(await itemNotInStore.ToListAsync());
         }
     }
 }
