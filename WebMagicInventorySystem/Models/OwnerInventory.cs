@@ -9,7 +9,7 @@ namespace WebMagicInventorySystem.Models
         public int ProductID { get; set; }
         public Product Product { get; set; }
 
-        [Display(Name = "Current Stock")]
+        [Range(0, 500), Display(Name = "Current Stock")]
         public int StockLevel { get; set; }
     }
 }

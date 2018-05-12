@@ -11,8 +11,8 @@ using WebMagicInventorySystem.Data;
 namespace WebMagicInventorySystem.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20180508142037_UpdateApplicationUser")]
-    partial class UpdateApplicationUser
+    [Migration("20180512132318_InitialCreate")]
+    partial class InitialCreate
     {
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
