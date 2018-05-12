@@ -31,7 +31,8 @@
             </div>
             <div class="form-group">
                 <label for="Quantity" class="control-label">Quantity to Request:</label>
-                <input type="number" min="1" max="50" name="quantity" id="Quantity" class="form-control" required />
+                <input type="number" min="1" max="100" name="quantity" data-val="true" id="Quantity" class="form-control" required />
+                <span class="text-danger field-validation-valid" data-valmsg-for="quantity" data-valmsg-replace="true"></span>
             </div>
             <div class="form-group">
                 <input type="submit" value="Request" class="btn btn-default" />

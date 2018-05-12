@@ -1,11 +1,10 @@
-﻿@model PaginatedList<WebMagicInventorySystem.Models.StoreInventory>
+﻿@model IEnumerable<WebMagicInventorySystem.Models.StoreInventory>
 
 @{
     ViewData["Title"] = "Store Inventory";
 }
 
-<h2>Store Inventory - @ViewData["StoreName"]</h2> | <a asp-action="Index">Back to Choose a Store</a>
-<br />
+<h2>Store Inventory - @ViewData["StoreName"]</h2>
 
 <form asp-action="DisplayProducts" method="get">
     <div class="form-actions no-color">
@@ -13,7 +12,8 @@
             <input type="hidden" name="StoreName" value="@ViewData["StoreName"]" />
             Search by Name: <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" />
             <input type="submit" value="Search" class="btn btn-default" /> |
-            <a asp-action="DisplayProducts" asp-route-storeName="@ViewData["StoreName"]">Back to Full List</a>
+            <a asp-action="DisplayProducts" asp-route-storeName="@ViewData["StoreName"]">Back to Full List</a> |
+            <a asp-action="Index">Back to Choose a Store</a>
         </p>
     </div>
 </form>
@@ -22,13 +22,13 @@
     <thead>
         <tr>
             <th>
-                <a asp-action="DisplayProducts" asp-route-storeName="@ViewData["StoreName"]" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">Product Name</a>
+                <a asp-action="DisplayProducts" asp-route-storeName="@ViewData["StoreName"]" asp-route-sortOrder="@ViewData["NameSortParm"]" asp-route-searchString="@ViewData["CurrentFilter"]">@Html.DisplayNameFor(model => model.Product.Name)</a>
             </th>
             <th>
-                Price
+                @Html.DisplayNameFor(model => model.Product.Price)
             </th>
             <th>
-                Current Stock
+                @Html.DisplayNameFor(model => model.StockLevel)
             </th>
             <th>
                 Operation
@@ -55,25 +55,3 @@
         }
     </tbody>
 </table>
-
-@{
-    var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
-    var nextDisabled = !Model.HasNextPage ? "disabled" : "";
-}
-
-<a asp-action="DisplayProducts"
-   asp-route-storeName="@ViewData["StoreName"]"
-   asp-route-sortOrder="@ViewData["CurrentSort"]"
-   asp-route-page="@(Model.PageIndex - 1)"
-   asp-route-currentFilter="@ViewData["CurrentFilter"]"
-   class="btn btn-default @prevDisabled">
-    Previous
-</a>
-<a asp-action="DisplayProducts"
-   asp-route-storeName="@ViewData["StoreName"]"
-   asp-route-sortOrder="@ViewData["CurrentSort"]"
-   asp-route-page="@(Model.PageIndex + 1)"
-   asp-route-currentFilter="@ViewData["CurrentFilter"]"
-   class="btn btn-default @nextDisabled">
-    Next
-</a>

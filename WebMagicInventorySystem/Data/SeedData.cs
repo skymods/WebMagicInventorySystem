@@ -229,6 +229,7 @@ namespace WebMagicInventorySystem.Data
             var userManager = serviceProvider.GetService<UserManager<ApplicationUser>>();
 
             await EnsureUserHasRole(userManager, "owner@example.com", Constants.OwnerRole);
+            await EnsureUserHasRole(userManager, "alienwaresky@gmail.com", Constants.OwnerRole);
             await EnsureUserHasRole(userManager, "franchise.cbd@example.com", Constants.FranchiseHolderRole, Constants.MelbourneCBD);
             await EnsureUserHasRole(userManager, "franchise.north@example.com", Constants.FranchiseHolderRole, Constants.NorthMelbourne);
             await EnsureUserHasRole(userManager, "franchise.east@example.com", Constants.FranchiseHolderRole, Constants.EastMelbourne);

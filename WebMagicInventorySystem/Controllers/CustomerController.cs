@@ -25,7 +25,7 @@ namespace WebMagicInventorySystem.Controllers
             return View(await _context.Stores.ToListAsync());
         }
 
-        public async Task<IActionResult> DisplayProducts(string storeName, string sortOrder, string currentFilter, string searchString, int? page)
+        public async Task<IActionResult> DisplayProducts(string storeName, string sortOrder, string searchString)
         {
             if (String.IsNullOrEmpty(storeName))
             {
@@ -39,18 +39,8 @@ namespace WebMagicInventorySystem.Controllers
                 .Include(s => s.Store)
                 .Where(s => s.Store.Name == storeName);
             
-            ViewData["CurrentSort"] = sortOrder;
             ViewData["NameSortParm"] = String.IsNullOrEmpty(sortOrder) ? "name_desc" : "";
-
-            if (searchString != null)
-            {
-                page = 1;
-            }
-            else
-            {
-                searchString = currentFilter;
-            }
-
+            
             ViewData["CurrentFilter"] = searchString;
 
             if (!String.IsNullOrEmpty(searchString))
@@ -67,9 +57,8 @@ namespace WebMagicInventorySystem.Controllers
                     storeInventory = storeInventory.OrderBy(s => s.Product.Name);
                     break;
             }
-
-            int pageSize = 3;
-            return View(await PaginatedList<StoreInventory>.CreateAsync(storeInventory.AsNoTracking(), page ?? 1, pageSize));
+            
+            return View(await storeInventory.AsNoTracking().ToListAsync());
         }
     }
 }
