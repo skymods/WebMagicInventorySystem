@@ -31,7 +31,7 @@
                 @Html.DisplayNameFor(model => model.StockLevel)
             </th>
             <th>
-                Operation
+                
             </th>
         </tr>
     </thead>
@@ -50,7 +50,8 @@
                 </td>
                 <td>
                     <form asp-controller="ShoppingCart" asp-action="AddToShoppingCart" asp-route-storeID="@item.StoreID" asp-route-productID="@item.ProductID">
-
+                        <input type="number" name="quantity" value="1" min="1" max="@item.StockLevel" style="width:15%" data-val="true" required />&nbsp;&nbsp;
+                        <input type="submit" class="btn btn-default btn-xs" value="Add To Cart" />
                     </form>
                 </td>
             </tr>

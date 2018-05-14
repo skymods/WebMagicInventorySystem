@@ -34,7 +34,7 @@ namespace WebMagicInventorySystem.Models
             return new ShoppingCart(context) { ShoppingCartID = cartId };
         }
 
-        public void AddToCart(StoreInventory storeInventory, int quantity)
+        public void AddToCart(StoreInventory storeInventory, int? quantity)
         {
             var shoppingCartItem = _context.ShoppingCartItems
                 .Where(s => s.StoreInventory.StoreID == storeInventory.StoreID)
@@ -47,39 +47,37 @@ namespace WebMagicInventorySystem.Models
                 {
                     ShoppingCartID = ShoppingCartID,
                     StoreInventory = storeInventory,
-                    Quantity = quantity
+                    Quantity = (int)quantity
                 };
 
                 _context.ShoppingCartItems.Add(shoppingCartItem);
             }
             else
             {
-                shoppingCartItem.Quantity++;
+                if (shoppingCartItem.StoreInventory.StockLevel > shoppingCartItem.Quantity)
+                {
+                    shoppingCartItem.Quantity++;
+                }
             }
             _context.SaveChanges();
         }
 
-        public int SubtractFromCart(StoreInventory storeInventory)
+        public void SubtractFromCart(StoreInventory storeInventory)
         {
             var shoppingCartItem = _context.ShoppingCartItems
                 .Where(s => s.StoreInventory.StoreID == storeInventory.StoreID)
                 .Where(s => s.StoreInventory.ProductID == storeInventory.ProductID)
                 .SingleOrDefault(s => s.ShoppingCartID == ShoppingCartID);
-
-            var localAmount = 0;
-
+            
             if (shoppingCartItem != null)
             {
                 if (shoppingCartItem.Quantity > 1)
                 {
                     shoppingCartItem.Quantity--;
-                    localAmount = shoppingCartItem.Quantity;
                 }
             }
 
             _context.SaveChanges();
-
-            return localAmount;
         }
 
         public void RemoveFromCart(StoreInventory storeInventory)

@@ -34,7 +34,7 @@ namespace WebMagicInventorySystem.Controllers
             return View(shoppingCartViewModel);
         }
 
-        public RedirectToActionResult AddToShoppingCart(int storeID, int productID, int quantity)
+        public RedirectToActionResult AddToShoppingCart(int storeID, int productID, int? quantity)
         {
             var storeInventory = _context.StoreInventories
                 .Where(s => s.StoreID == storeID)
@@ -75,6 +75,13 @@ namespace WebMagicInventorySystem.Controllers
             {
                 _shoppingCart.RemoveFromCart(storeInventory);
             }
+
+            return RedirectToAction("Index");
+        }
+
+        public RedirectToActionResult EmptyShoppingCart()
+        {
+            _shoppingCart.ClearCart();
 
             return RedirectToAction("Index");
         }

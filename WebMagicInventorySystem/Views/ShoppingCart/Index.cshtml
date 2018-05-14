@@ -5,7 +5,14 @@
 }
 
 <h2>Shopping Cart</h2>
-<h4>Here are the drinks in your shopping cart.</h4>
+<h4>Here are the products in your shopping cart.</h4>
+
+<div class="text-right">
+    <a class="btn btn-default" asp-controller="ShoppingCart" asp-action="EmptyShoppingCart">
+        Empty Shopping Cart
+    </a>
+</div>
+<br />
 
 <table class="table table-bordered table-striped">
     <thead>
@@ -25,8 +32,8 @@
             <th class="text-right">
                 Subtotal
             </th>
-            <th>
-
+            <th class="text-center">
+                Operation
             </th>
         </tr>
     </thead>
@@ -50,7 +57,7 @@
                     @((item.StoreInventory.Product.Price * item.Quantity).ToString("c"))
                 </td>
                 <td class="text-center">
-                    <a class="glyphicon glyphicon-plus text-success" asp-controller="ShoppingCart" asp-action="AddToShoppingCart" asp-route-storeID="@item.StoreInventory.StoreID" asp-route-productID="@item.StoreInventory.ProductID" asp-route-quantity="1"></a>
+                    <a class="glyphicon glyphicon-plus text-success" asp-controller="ShoppingCart" asp-action="AddToShoppingCart" asp-route-storeID="@item.StoreInventory.StoreID" asp-route-productID="@item.StoreInventory.ProductID"></a>
                     <a class="glyphicon glyphicon-minus text-warning" asp-controller="ShoppingCart" asp-action="SubtractFromShoppingCart" asp-route-storeID="@item.StoreInventory.StoreID" asp-route-productID="@item.StoreInventory.ProductID"></a>
                     <a class="glyphicon glyphicon-remove text-danger" asp-controller="ShoppingCart" asp-action="RemoveFromShoppingCart" asp-route-storeID="@item.StoreInventory.StoreID" asp-route-productID="@item.StoreInventory.ProductID"></a>
                 </td>
@@ -67,6 +74,6 @@
     </tfoot>
 </table>
 
-<a class="btn btn-default" asp-controller="Customer" asp-action="DisplayProducts" asp-route-storeName="@ViewData["StoreName"]">
-    Back To Shop
+<a class="btn btn-default" asp-controller="Customer" asp-action="Index">
+    Back To Store Menu
 </a>
