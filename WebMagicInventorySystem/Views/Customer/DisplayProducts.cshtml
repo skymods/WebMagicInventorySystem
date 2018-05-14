@@ -49,7 +49,9 @@
                     @Html.DisplayFor(modelItem => item.StockLevel)
                 </td>
                 <td>
-                    <a class="btn btn-default btn-xs">Add To Cart</a>
+                    <form asp-controller="ShoppingCart" asp-action="AddToShoppingCart" asp-route-storeID="@item.StoreID" asp-route-productID="@item.ProductID">
+
+                    </form>
                 </td>
             </tr>
         }

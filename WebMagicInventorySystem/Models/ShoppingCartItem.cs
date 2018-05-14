@@ -13,3 +13,4 @@ namespace WebMagicInventorySystem.Models
         public string ShoppingCartID { get; set; }
     }
 }
+// Reference: https://www.youtube.com/watch?v=Haz7q-PWMp4

@@ -13,6 +13,7 @@ using WebMagicInventorySystem.Models;
 using WebMagicInventorySystem.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Rewrite;
+using Microsoft.AspNetCore.Http;
 
 namespace WebMagicInventorySystem
 {
@@ -63,6 +64,9 @@ namespace WebMagicInventorySystem
 
             // Add application services.
             services.AddTransient<IEmailSender, EmailSender>();
+
+            services.AddSingleton<IHttpContextAccessor, HttpContextAccessor>();
+            services.AddScoped(sp => ShoppingCart.GetCart(sp));
 
             services.AddMvc();
 

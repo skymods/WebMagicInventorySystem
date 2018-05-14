@@ -209,6 +209,26 @@ namespace WebMagicInventorySystem.Migrations
                     b.ToTable("Product");
                 });
 
+            modelBuilder.Entity("WebMagicInventorySystem.Models.ShoppingCartItem", b =>
+                {
+                    b.Property<int>("ShoppingCartItemID")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int>("Quantity");
+
+                    b.Property<string>("ShoppingCartID");
+
+                    b.Property<int?>("StoreInventoryProductID");
+
+                    b.Property<int?>("StoreInventoryStoreID");
+
+                    b.HasKey("ShoppingCartItemID");
+
+                    b.HasIndex("StoreInventoryStoreID", "StoreInventoryProductID");
+
+                    b.ToTable("ShoppingCartItem");
+                });
+
             modelBuilder.Entity("WebMagicInventorySystem.Models.StockRequest", b =>
                 {
                     b.Property<int>("StockRequestID")
@@ -315,6 +335,13 @@ namespace WebMagicInventorySystem.Migrations
                         .WithOne("OwnerInventory")
                         .HasForeignKey("WebMagicInventorySystem.Models.OwnerInventory", "ProductID")
                         .OnDelete(DeleteBehavior.Cascade);
+                });
+
+            modelBuilder.Entity("WebMagicInventorySystem.Models.ShoppingCartItem", b =>
+                {
+                    b.HasOne("WebMagicInventorySystem.Models.StoreInventory", "StoreInventory")
+                        .WithMany()
+                        .HasForeignKey("StoreInventoryStoreID", "StoreInventoryProductID");
                 });
 
             modelBuilder.Entity("WebMagicInventorySystem.Models.StockRequest", b =>
