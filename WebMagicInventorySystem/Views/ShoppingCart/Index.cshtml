@@ -1,4 +1,7 @@
-﻿@model WebMagicInventorySystem.Models.ShoppingCartViewModel
+﻿@using Microsoft.Extensions.Options
+@using WebMagicInventorySystem.Data
+@inject IOptions<StripeSettings> Stripe
+@model WebMagicInventorySystem.Models.ShoppingCartViewModel
 
 @{
     ViewData["Title"] = "Shopping Cart";
@@ -73,6 +76,22 @@
         </tr>
     </tfoot>
 </table>
+
+<form class="text-right" asp-controller="ShoppingCart" asp-action="Charge" method="POST">
+    <article>
+        <label>Amount: @Model.ShoppingCartTotal.ToString("c")</label>
+    </article>
+    <script src="https://checkout.stripe.com/v2/checkout.js"
+            class="stripe-button"
+            data-key="@Stripe.Value.PublishableKey"
+            data-locale="en"
+            data-name="Checkout"
+            data-description="Magic Inventory Pty Ltd"
+            data-image="https://stripe.com/img/documentation/checkout/marketplace.png"
+            data-amount="@(Model.ShoppingCartTotal * 100)"
+            data-currency="aud">
+    </script>
+</form>
 
 <a class="btn btn-default" asp-controller="Customer" asp-action="Index">
     Back To Store Menu

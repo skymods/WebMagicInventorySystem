@@ -14,6 +14,8 @@ using WebMagicInventorySystem.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Rewrite;
 using Microsoft.AspNetCore.Http;
+using Stripe;
+using System.Globalization;
 
 namespace WebMagicInventorySystem
 {
@@ -21,6 +23,7 @@ namespace WebMagicInventorySystem
     {
         public Startup(IConfiguration configuration)
         {
+            CultureInfo.DefaultThreadCurrentCulture = new CultureInfo("en-AU");
             Configuration = configuration;
         }
 
@@ -33,6 +36,8 @@ namespace WebMagicInventorySystem
             {
                 options.Filters.Add(new RequireHttpsAttribute());
             });
+
+            services.Configure<StripeSettings>(Configuration.GetSection("Stripe"));
 
             services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(Configuration.GetConnectionString("DefaultConnection")));
@@ -102,6 +107,8 @@ namespace WebMagicInventorySystem
                     name: "default",
                     template: "{controller=Home}/{action=Index}/{id?}");
             });
+
+            StripeConfiguration.SetApiKey(Configuration.GetSection("Stripe")["SecretKey"]);
         }
     }
 }
