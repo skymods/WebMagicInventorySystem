@@ -183,6 +183,46 @@ namespace WebMagicInventorySystem.Migrations
                     b.ToTable("AspNetUsers");
                 });
 
+            modelBuilder.Entity("WebMagicInventorySystem.Models.Order", b =>
+                {
+                    b.Property<int>("OrderID")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<string>("Customer");
+
+                    b.Property<DateTime>("OrderDate");
+
+                    b.Property<double>("OrderPrice");
+
+                    b.HasKey("OrderID");
+
+                    b.ToTable("Order");
+                });
+
+            modelBuilder.Entity("WebMagicInventorySystem.Models.OrderDetail", b =>
+                {
+                    b.Property<int>("OrderDetailID")
+                        .ValueGeneratedOnAdd();
+
+                    b.Property<int?>("OrderID");
+
+                    b.Property<double>("Price");
+
+                    b.Property<int>("Quantity");
+
+                    b.Property<int?>("StoreInventoryProductID");
+
+                    b.Property<int?>("StoreInventoryStoreID");
+
+                    b.HasKey("OrderDetailID");
+
+                    b.HasIndex("OrderID");
+
+                    b.HasIndex("StoreInventoryStoreID", "StoreInventoryProductID");
+
+                    b.ToTable("OrderDetail");
+                });
+
             modelBuilder.Entity("WebMagicInventorySystem.Models.OwnerInventory", b =>
                 {
                     b.Property<int>("ProductID");
@@ -327,6 +367,17 @@ namespace WebMagicInventorySystem.Migrations
                     b.HasOne("WebMagicInventorySystem.Models.Store", "Store")
                         .WithMany()
                         .HasForeignKey("StoreID");
+                });
+
+            modelBuilder.Entity("WebMagicInventorySystem.Models.OrderDetail", b =>
+                {
+                    b.HasOne("WebMagicInventorySystem.Models.Order", "Order")
+                        .WithMany("OrderDetails")
+                        .HasForeignKey("OrderID");
+
+                    b.HasOne("WebMagicInventorySystem.Models.StoreInventory", "StoreInventory")
+                        .WithMany()
+                        .HasForeignKey("StoreInventoryStoreID", "StoreInventoryProductID");
                 });
 
             modelBuilder.Entity("WebMagicInventorySystem.Models.OwnerInventory", b =>

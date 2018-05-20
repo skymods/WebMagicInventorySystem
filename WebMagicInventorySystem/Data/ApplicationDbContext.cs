@@ -21,6 +21,8 @@ namespace WebMagicInventorySystem.Data
         public DbSet<Store> Stores { get; set; }
         public DbSet<StoreInventory> StoreInventories { get; set; }
         public DbSet<ShoppingCartItem> ShoppingCartItems { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<OrderDetail> OrderDetails { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {
@@ -36,6 +38,8 @@ namespace WebMagicInventorySystem.Data
             builder.Entity<StoreInventory>().ToTable("StoreInventory")
                 .HasKey(x => new { x.StoreID, x.ProductID });
             builder.Entity<ShoppingCartItem>().ToTable("ShoppingCartItem");
+            builder.Entity<Order>().ToTable("Order");
+            builder.Entity<OrderDetail>().ToTable("OrderDetail");
         }
     }
 }

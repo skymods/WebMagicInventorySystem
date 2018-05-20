@@ -8,13 +8,11 @@
 }
 
 <h2>Shopping Cart</h2>
-<h4>Here are the products in your shopping cart.</h4>
+<h4>
+    Here are the products in your shopping cart.
+    <a class="btn btn-default pull-right" asp-controller="ShoppingCart" asp-action="EmptyShoppingCart">Empty Shopping Cart</a>
+</h4>
 
-<div class="text-right">
-    <a class="btn btn-default" asp-controller="ShoppingCart" asp-action="EmptyShoppingCart">
-        Empty Shopping Cart
-    </a>
-</div>
 <br />
 
 <table class="table table-bordered table-striped">
@@ -77,22 +75,26 @@
     </tfoot>
 </table>
 
-<form class="text-right" asp-controller="ShoppingCart" asp-action="Charge" method="POST">
-    <article>
-        <label>Amount: @Model.ShoppingCartTotal.ToString("c")</label>
-    </article>
-    <script src="https://checkout.stripe.com/v2/checkout.js"
-            class="stripe-button"
-            data-key="@Stripe.Value.PublishableKey"
-            data-locale="en"
-            data-name="Checkout"
-            data-description="Magic Inventory Pty Ltd"
-            data-image="https://stripe.com/img/documentation/checkout/marketplace.png"
-            data-amount="@(Model.ShoppingCartTotal * 100)"
-            data-currency="aud">
-    </script>
-</form>
+@if (Model.ShoppingCartTotal != 0)
+{
+    <form class="pull-right" asp-controller="Order" asp-action="Charge" method="POST">
+        <article>
+            <label>Amount: @Model.ShoppingCartTotal.ToString("c")</label>
+        </article>
+        <script src="https://checkout.stripe.com/v2/checkout.js"
+                class="stripe-button"
+                data-key="@Stripe.Value.PublishableKey"
+                data-locale="en"
+                data-name="Checkout"
+                data-description="Magic Inventory Pty Ltd"
+                data-image="https://stripe.com/img/documentation/checkout/marketplace.png"
+                data-amount="@(Model.ShoppingCartTotal * 100)"
+                data-currency="aud">
+        </script>
+    </form>
+}
 
+<br />
 <a class="btn btn-default" asp-controller="Customer" asp-action="Index">
     Back To Store Menu
 </a>

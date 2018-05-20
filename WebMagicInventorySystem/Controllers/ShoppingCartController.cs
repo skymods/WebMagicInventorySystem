@@ -86,33 +86,6 @@ namespace WebMagicInventorySystem.Controllers
 
             return RedirectToAction("Index");
         }
-
-        public IActionResult Charge(string stripeEmail, string stripeToken)
-        {
-            var customers = new StripeCustomerService();
-            var charges = new StripeChargeService();
-
-            var totalPrice = _shoppingCart.GetShoppingCartTotal();
-
-            var customer = customers.Create(new StripeCustomerCreateOptions
-            {
-                Email = stripeEmail,
-                SourceToken = stripeToken
-            });
-
-            var charge = charges.Create(new StripeChargeCreateOptions
-            {
-                Amount = (int)(totalPrice * 100),
-                Description = "Sample Charge",
-                Currency = "aud",
-                CustomerId = customer.Id
-            });
-
-            _shoppingCart.ClearCart();
-
-            ViewData["Amount"] = totalPrice;
-            return View();
-        }
     }
 }
 // Reference: https://www.youtube.com/watch?v=UElG9AGKzpQ
