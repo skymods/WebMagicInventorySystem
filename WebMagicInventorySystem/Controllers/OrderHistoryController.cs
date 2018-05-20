@@ -30,7 +30,7 @@ namespace WebMagicInventorySystem.Controllers
                 //.Include(o => o.OrderDetails)
                 .Where(o => o.Customer == customer)
                 .ToListAsync();
-
+            
             return orders;
         }
 

@@ -58,6 +58,10 @@ namespace WebMagicInventorySystem.Models
                 {
                     shoppingCartItem.Quantity++;
                 }
+                else
+                {
+                    shoppingCartItem.Quantity = shoppingCartItem.StoreInventory.StockLevel;
+                }
             }
             _context.SaveChanges();
         }

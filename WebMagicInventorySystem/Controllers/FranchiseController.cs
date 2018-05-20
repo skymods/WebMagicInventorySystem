@@ -89,14 +89,7 @@ namespace WebMagicInventorySystem.Controllers
         public async Task<IActionResult> CreateStockRequest(int id, int quantity)
         {
             var user = await _userManager.GetUserAsync(User);
-
-            //var item = await _context.StoreInventories
-            //    .Include(s => s.Product)
-            //    .Include(s => s.Store)
-            //    .Where(s => s.StoreID == user.StoreID)
-            //    .AsNoTracking()
-            //    .SingleOrDefaultAsync(s => s.ProductID == id);
-
+            
             try
             {
                 var stockRequest = new StockRequest
@@ -122,14 +115,7 @@ namespace WebMagicInventorySystem.Controllers
         public async Task<IActionResult> CreateStockRequestForNew(int id, int quantity)
         {
             var user = await _userManager.GetUserAsync(User);
-
-            //var item = await _context.StoreInventories
-            //    .Include(s => s.Product)
-            //    .Include(s => s.Store)
-            //    .Where(s => s.StoreID == user.StoreID)
-            //    .AsNoTracking()
-            //    .SingleOrDefaultAsync(s => s.ProductID == id);
-
+            
             try
             {
                 var stockRequest = new StockRequest

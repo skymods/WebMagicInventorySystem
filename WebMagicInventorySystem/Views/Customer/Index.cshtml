@@ -7,12 +7,11 @@
 <h1>Welcome to Magic Inventory System</h1>
 <hr />
 <h2>Please Choose a Store</h2>
-<a asp-action="OrderHistory" class="btn btn-default pull-right">Order History</a>
 <br>
 
 @foreach (var item in Model)
 {
-<p>
-    <a asp-action="DisplayProducts" asp-route-storeName="@item.Name" class="btn btn-default">@item.Name</a>
-</p>
+    <p>
+        <a asp-action="DisplayProducts" asp-route-storeName="@item.Name" class="btn btn-default">@item.Name</a>
+    </p>
 }
