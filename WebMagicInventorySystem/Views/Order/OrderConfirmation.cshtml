@@ -1,7 +1,67 @@
-﻿
+﻿@model WebMagicInventorySystem.Models.Order
+
 @{
     ViewData["Title"] = "Order Confirmation";
 }
 
-<h2>You successfully paid <strong>$@ViewData["Amount"]</strong></h2>
+<h2>Order Confirmation</h2>
+<h3>You successfully paid <strong>$@ViewData["Amount"]</strong></h3>
+<h3>Products have been successfully ordered.</h3>
+<hr />
+<p><strong>Order Detail</strong></p>
+<p>Order ID: @Model.OrderID<span class="pull-right">Customer Email: @Model.Customer</span></p>
+<p>Order Date: @Model.OrderDate<span class="pull-right">Payment method: Credit card / Debit card</span></p>
 
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th class="text-left">
+                Store
+            </th>
+            <th class="text-left">
+                Product
+            </th>
+            <th class="text-right">
+                Price
+            </th>
+            <th class="text-right">
+                Quantity
+            </th>
+            <th class="text-right">
+                Subtotal
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.OrderDetails)
+        {
+            <tr>
+                <td class="text-left">
+                    @item.StoreInventory.Store.Name
+                </td>
+                <td class="text-left">
+                    @item.StoreInventory.Product.Name
+                </td>
+                <td class="text-right">
+                    @item.StoreInventory.Product.Price.ToString("c")
+                </td>
+                <td class="text-right">
+                    @item.Quantity
+                </td>
+                <td class="text-right">
+                    @((item.Price * item.Quantity).ToString("c"))
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" class="text-right"><strong>Total:</strong></td>
+            <td class="text-right">
+                @Model.OrderPrice.ToString("c")
+            </td>
+        </tr>
+    </tfoot>
+</table>
+
+<p>Thank you for visiting us and making your purchase.</p>

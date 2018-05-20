@@ -53,42 +53,49 @@ namespace WebMagicInventorySystem.Controllers
         {
             var orderPrice = _shoppingCart.GetShoppingCartTotal();
 
-            var orderDate = DateTime.Now;
-
-            var customer = _userManager.GetUserName(User);
-
-            var order = new Order()
+            if (orderPrice == 0)
             {
-                OrderPrice = orderPrice,
-                OrderDate = orderDate,
-                Customer = customer
-            };
-
-            _context.Orders.Add(order);
-
-            var shoppingCartItems = _shoppingCart.GetShoppingCartItems();
-            _shoppingCart.ShoppingCartItems = shoppingCartItems;
-
-            foreach (var shoppingCartItem in shoppingCartItems)
+                return NotFound();
+            }
+            else
             {
-                var orderDetail = new OrderDetail()
+                var orderDate = DateTime.Now;
+
+                var customer = _userManager.GetUserName(User);
+
+                var order = new Order()
                 {
-                    Order = order,
-                    StoreInventory = shoppingCartItem.StoreInventory,
-                    Quantity = shoppingCartItem.Quantity,
-                    Price = shoppingCartItem.StoreInventory.Product.Price
+                    OrderPrice = orderPrice,
+                    OrderDate = orderDate,
+                    Customer = customer
                 };
 
-                _context.OrderDetails.Add(orderDetail);
+                _context.Orders.Add(order);
+
+                var shoppingCartItems = _shoppingCart.GetShoppingCartItems();
+                _shoppingCart.ShoppingCartItems = shoppingCartItems;
+
+                foreach (var shoppingCartItem in shoppingCartItems)
+                {
+                    var orderDetail = new OrderDetail()
+                    {
+                        Order = order,
+                        StoreInventory = shoppingCartItem.StoreInventory,
+                        Quantity = shoppingCartItem.Quantity,
+                        Price = shoppingCartItem.StoreInventory.Product.Price
+                    };
+
+                    _context.OrderDetails.Add(orderDetail);
+                }
+
+                _context.SaveChanges();
+
+                _shoppingCart.ClearCart();
+
+                ViewData["Amount"] = orderPrice;
+
+                return View(order);
             }
-
-            _context.SaveChanges();
-
-            _shoppingCart.ClearCart();
-
-            ViewData["Amount"] = orderPrice;
-
-            return View(order);
         }
     }
 }
