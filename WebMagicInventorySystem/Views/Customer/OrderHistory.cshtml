@@ -1,0 +1,62 @@
+﻿@model IEnumerable<WebMagicInventorySystem.Models.Order>
+
+@{
+    ViewData["Title"] = "Order History";
+}
+
+<h2>Order History</h2>
+
+@foreach (var order in Model)
+{
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th class="text-left">
+                Store
+            </th>
+            <th class="text-left">
+                Product
+            </th>
+            <th class="text-right">
+                Price
+            </th>
+            <th class="text-right">
+                Quantity
+            </th>
+            <th class="text-right">
+                Subtotal
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in order.OrderDetails)
+        {
+            <tr>
+                <td class="text-left">
+                    @item.StoreInventory.Store.Name
+                </td>
+                <td class="text-left">
+                    @item.StoreInventory.Product.Name
+                </td>
+                <td class="text-right">
+                    @item.StoreInventory.Product.Price.ToString("c")
+                </td>
+                <td class="text-right">
+                    @item.Quantity
+                </td>
+                <td class="text-right">
+                    @((item.Price * item.Quantity).ToString("c"))
+                </td>
+            </tr>
+        }
+    </tbody>
+    <tfoot>
+        <tr>
+            <td colspan="4" class="text-right"><strong>Total:</strong></td>
+            <td class="text-right">
+                @order.OrderPrice.ToString("c")
+            </td>
+        </tr>
+    </tfoot>
+</table>
+}

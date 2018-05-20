@@ -1,10 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Newtonsoft.Json;
 using WebMagicInventorySystem.Data;
 using WebMagicInventorySystem.Models;
 
@@ -59,6 +61,18 @@ namespace WebMagicInventorySystem.Controllers
             }
             
             return View(await storeInventory.AsNoTracking().ToListAsync());
+        }
+
+        public async Task<IActionResult> OrderHistory()
+        {
+            using (var client = new HttpClient())
+            {
+                var result = await client.GetStringAsync("https://localhost:44300/api/OrderHistory");
+
+                var orders = JsonConvert.DeserializeObject<List<Order>>(result);
+
+                return View(orders);
+            }
         }
     }
 }
