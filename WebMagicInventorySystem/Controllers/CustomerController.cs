@@ -4,6 +4,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Newtonsoft.Json;
@@ -15,10 +16,12 @@ namespace WebMagicInventorySystem.Controllers
     [Authorize(Roles = Constants.CustomerRole)]
     public class CustomerController : Controller
     {
+        private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationDbContext _context;
 
-        public CustomerController(ApplicationDbContext context)
+        public CustomerController(UserManager<ApplicationUser> userManager, ApplicationDbContext context)
         {
+            _userManager = userManager;
             _context = context;
         }
         
@@ -67,7 +70,11 @@ namespace WebMagicInventorySystem.Controllers
         {
             using (var client = new HttpClient())
             {
-                var result = await client.GetStringAsync("https://localhost:44300/api/OrderHistory");
+                var customer = _userManager.GetUserName(User);
+
+                var url = "https://localhost:44300/api/OrderHistory?customer=";
+
+                var result = await client.GetStringAsync(url + customer);
 
                 var orders = JsonConvert.DeserializeObject<List<Order>>(result);
 

@@ -14,25 +14,20 @@ namespace WebMagicInventorySystem.Controllers
 {
     [Produces("application/json")]
     [Route("api/OrderHistory")]
-    [Authorize(Roles = Constants.CustomerRole)]
     public class OrderHistoryController : ControllerBase
     {
-        private readonly UserManager<ApplicationUser> _userManager;
         private readonly ApplicationDbContext _context;
 
-        public OrderHistoryController(UserManager<ApplicationUser> userManager, ApplicationDbContext context)
+        public OrderHistoryController(ApplicationDbContext context)
         {
-            _userManager = userManager;
             _context = context;
         }
 
         [HttpGet]
-        public async Task<IEnumerable<Order>> Get()
+        public async Task<List<Order>> Get(string customer)
         {
-            var customer = _userManager.GetUserName(User);
-
             var orders = await _context.Orders
-                .Include(o => o.OrderDetails)
+                //.Include(o => o.OrderDetails)
                 .Where(o => o.Customer == customer)
                 .ToListAsync();
 
@@ -40,10 +35,8 @@ namespace WebMagicInventorySystem.Controllers
         }
 
         [HttpGet("{id}")]
-        public async Task<Order> Get(int id)
+        public async Task<Order> Get(string customer, int id)
         {
-            var customer = _userManager.GetUserName(User);
-
             var order = await _context.Orders
                 .Include(o => o.OrderDetails)
                 .Where(o => o.Customer == customer)
