@@ -6,34 +6,61 @@
 
 <h2>Order History</h2>
 
-<table class="table table-bordered table-striped">
-    <thead>
-        <tr>
-            <th>
-                @Html.DisplayNameFor(model => model.OrderID)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OrderPrice)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.OrderDate)
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var item in Model)
-        {
-        <tr>
-            <td>
-                @Html.DisplayFor(modelItem => item.OrderID)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.OrderPrice)
-            </td>
-            <td>
-                @Html.DisplayFor(modelItem => item.OrderDate)
-            </td>
-        </tr>
-        }
-    </tbody>
-</table>
+@foreach (var order in Model)
+{
+    <hr />
+    <p>Order ID: @order.OrderID<span class="pull-right">Customer Email: @order.Customer</span></p>
+    <p>Order Date: @order.OrderDate<span class="pull-right">Payment method: Credit card / Debit card</span></p>
+
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th class="text-left">
+                    Store
+                </th>
+                <th class="text-left">
+                    Product
+                </th>
+                <th class="text-right">
+                    Price
+                </th>
+                <th class="text-right">
+                    Quantity
+                </th>
+                <th class="text-right">
+                    Subtotal
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in order.OrderDetails)
+            {
+                <tr>
+                    <td class="text-left">
+                        @item.StoreInventory.Store.Name
+                    </td>
+                    <td class="text-left">
+                        @item.StoreInventory.Product.Name
+                    </td>
+                    <td class="text-right">
+                        @item.StoreInventory.Product.Price.ToString("c")
+                    </td>
+                    <td class="text-right">
+                        @item.Quantity
+                    </td>
+                    <td class="text-right">
+                        @((item.Price * item.Quantity).ToString("c"))
+                    </td>
+                </tr>
+            }
+        </tbody>
+        <tfoot>
+            <tr>
+                <td colspan="4" class="text-right"><strong>Total:</strong></td>
+                <td class="text-right">
+                    @order.OrderPrice.ToString("c")
+                </td>
+            </tr>
+        </tfoot>
+    </table>
+}

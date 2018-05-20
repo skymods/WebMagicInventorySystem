@@ -27,7 +27,12 @@ namespace WebMagicInventorySystem.Controllers
         public async Task<List<Order>> Get(string customer)
         {
             var orders = await _context.Orders
-                //.Include(o => o.OrderDetails)
+                .Include(o => o.OrderDetails)
+                    .ThenInclude(o => o.StoreInventory)
+                    .ThenInclude(o => o.Store)
+                .Include(o => o.OrderDetails)
+                    .ThenInclude(o => o.StoreInventory)
+                    .ThenInclude(o => o.Product)
                 .Where(o => o.Customer == customer)
                 .ToListAsync();
             
