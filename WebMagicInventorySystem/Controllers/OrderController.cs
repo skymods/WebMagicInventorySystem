@@ -86,6 +86,8 @@ namespace WebMagicInventorySystem.Controllers
                     };
 
                     _context.OrderDetails.Add(orderDetail);
+
+                    ProcessPurchase(shoppingCartItem);
                 }
 
                 _context.SaveChanges();
@@ -96,6 +98,20 @@ namespace WebMagicInventorySystem.Controllers
 
                 return View(order);
             }
+        }
+
+        public void ProcessPurchase(ShoppingCartItem item)
+        {
+            var storeID = item.StoreInventory.StoreID;
+            var productID = item.StoreInventory.ProductID;
+            var quantity = item.Quantity;
+
+            var storeInventory = _context.StoreInventories
+                .Where(s => s.StoreID == storeID)
+                .Where(s => s.ProductID == productID)
+                .SingleOrDefault();
+
+            storeInventory.StockLevel -= quantity;
         }
     }
 }

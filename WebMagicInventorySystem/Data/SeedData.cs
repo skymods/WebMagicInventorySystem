@@ -236,6 +236,7 @@ namespace WebMagicInventorySystem.Data
             await EnsureUserHasRole(userManager, "franchise.south@example.com", Constants.FranchiseHolderRole, Constants.SouthMelbourne);
             await EnsureUserHasRole(userManager, "franchise.west@example.com", Constants.FranchiseHolderRole, Constants.WestMelbourne);
             await EnsureUserHasRole(userManager, "customer@example.com", Constants.CustomerRole);
+            await EnsureUserHasRole(userManager, "alienwaresky@outlook.com", Constants.CustomerRole);
         }
 
         private static async Task EnsureUserHasRole(UserManager<ApplicationUser> userManager, string userName, string role)
